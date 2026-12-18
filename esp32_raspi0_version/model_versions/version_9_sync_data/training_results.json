@@ -1,0 +1,43 @@
+{
+  "config": {
+    "model": "MobileNetV3-Small",
+    "input_size": [
+      128,
+      128
+    ],
+    "num_classes": 2,
+    "batch_size": 32,
+    "epochs_trained": 20,
+    "class_names": [
+      "velutina",
+      "other"
+    ],
+    "class_labels": {
+      "0": "Vespa velutina detected",
+      "1": "Other insect detected"
+    },
+    "threshold": {
+      "velutina": 0.5
+    },
+    "data_paths": {
+      "velutina_train": "images/velutina/train",
+      "velutina_val": "images/velutina/val",
+      "other_train": "images/other/train",
+      "other_val": "images/other/val"
+    }
+  },
+  "training_results": {
+    "final_train_loss": 0.05568487569689751,
+    "final_val_loss": 3.990739107131958,
+    "final_train_accuracy": 0.9886858463287354,
+    "final_val_accuracy": 0.5
+  },
+  "final_evaluation": {
+    "val_loss": 3.990739107131958,
+    "val_accuracy": 0.5
+  },
+  "data_stats": {
+    "train_images": 153436,
+    "val_images": 43840
+  }
+}

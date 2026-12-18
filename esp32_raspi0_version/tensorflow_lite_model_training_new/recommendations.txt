@@ -1,0 +1,92 @@
+### Key Characteristics
+
+| Parameter | Current Default | Notes |
+|-----------|----------------|-------|
+| **Model** | MobileNetV2 (alpha=0.35) | Lightweight, ~1-2MB when quantized |
+| **Input size** | 128x128x3 | Small image size for embedded deployment |
+| **Training phases** | 2-phase transfer learning | Phase 1: frozen base, Phase 2: fine-tune |
+| **epochs** | 20 | Phase 1 (frozen base) |
+| **fine_tune_epochs** | 10 | Phase 2 (top 30 layers unfrozen) |
+| **batch_size** | 32 | |
+| **learning_rate** | 0.001 | Phase 1 |
+| **fine_tune_lr** | 0.0001 | Phase 2 |
+| **Early stopping** | patience=5 | `--leave_epochs` |
+
+---
+
+## Recommendations for Epochs and Batch Size
+
+### Epochs
+
+Given this is **transfer learning** with a pre-trained MobileNetV2:
+
+| Phase | Recommended | Range | Rationale |
+|-------|-------------|-------|-----------|
+| **Phase 1 (frozen)** | **15-25** | 10-30 | Training only the classifier head converges quickly |
+| **Phase 2 (fine-tune)** | **10-20** | 5-25 | Fine-tuning needs more care to avoid overfitting |
+
+**My recommendation:**
+- **`--epochs 20`** (default is good)
+- **`--fine_tune_epochs 15`** (slightly more than default 10)
+- **`--leave_epochs 5-7`** (early stopping patience is crucial)
+
+The script already has **early stopping** and **learning rate reduction**, so more epochs won't hurt - training will stop automatically when validation loss plateaus.
+
+### Batch Size
+
+| Dataset Size | Recommended batch_size | Notes |
+|--------------|------------------------|-------|
+| **<1,000 images** | 16-32 | Smaller batches = better gradient estimates |
+| **1,000-5,000** | 32-64 | Balance between speed and stability |
+| **5,000-10,000** | 64-128 | Larger batches train faster |
+| **>10,000** | 128-256 | May need learning rate scaling |
+
+**My recommendation:**
+- **`--batch_size 32`** (default) - Good general choice
+- **`--batch_size 16`** - If you have <500 images per class or see overfitting
+- **`--batch_size 64`** - If you have >5,000 images and GPU memory allows
+
+---
+
+## Practical Suggestions
+
+For a typical dataset of **500-2000 images per class**:
+
+```bash
+# Conservative (slower but more stable)
+python train_velutina_classifier.py \
+    --epochs 25 \
+    --fine_tune_epochs 15 \
+    --batch_size 32 \
+    --leave_epochs 7 \
+    ...
+
+# Faster training (larger dataset, good GPU)
+python train_velutina_classifier.py \
+    --epochs 20 \
+    --fine_tune_epochs 10 \
+    --batch_size 64 \
+    --leave_epochs 5 \
+    ...
+
+# Small dataset (<500 images/class, avoid overfitting)
+python train_velutina_classifier.py \
+    --epochs 15 \
+    --fine_tune_epochs 10 \
+    --batch_size 16 \
+    --leave_epochs 5 \
+    ...
+```
+
+### Summary
+
+| Parameter | Feasible Range | Recommended |
+|-----------|---------------|-------------|
+| **epochs** | 10-40 | **20-25** |
+| **fine_tune_epochs** | 5-30 | **10-15** |
+| **batch_size** | 8-128 | **32** (16 for small datasets, 64 for large) |
+
+The defaults in the script are well-chosen. The early stopping mechanism (`--leave_epochs 5`) will prevent wasted training cycles, so erring on the side of more epochs is safe.
+
+---
+

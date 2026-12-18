@@ -1,0 +1,2 @@
+velutina richtig erkannt: 81.58%
+other richtig erkannt: 98.76%

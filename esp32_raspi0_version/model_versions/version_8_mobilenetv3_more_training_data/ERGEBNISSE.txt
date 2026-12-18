@@ -1,0 +1,8 @@
+- explainability gut
+- training gegen unbekannte daten: sehr schlecht
+- Erkenntnis: Anhand der Bilder in bester_wert und schlechtester_wert ist klar ersichtlich dass das Modell etwas anderes trainiert als ich erwarte
+
+-> Hohe Explainability != Hohe Qualität
+
+WIE WEITER: Besseres Trainingsmaterial
+

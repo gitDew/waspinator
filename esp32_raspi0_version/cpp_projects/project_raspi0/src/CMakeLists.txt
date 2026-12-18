@@ -1,0 +1,6 @@
+add_subdirectory(version)
+add_subdirectory(common)
+add_subdirectory(hornet_mnetv2)
+add_subdirectory(hornet_yolo)
+add_subdirectory(camctrl)
+add_subdirectory(capture)

@@ -1,0 +1,4 @@
+eclipse.preferences.version=1
+idf.target=esp32
+idf.path=/opt/espressiv-idf/.espressif/v5.5.2/esp-idf
+idf.python.env.path=/home/didi/.espressif/python_env/idf5.5_py3.13_env/bin/python

@@ -1,0 +1,6 @@
+bin/
+local/boost/
+local/flatbuffers/
+local/opencv/
+local/tensorflowlite/
+src/version/version.cpp

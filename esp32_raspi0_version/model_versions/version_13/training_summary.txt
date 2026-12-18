@@ -1,0 +1,29 @@
+============================================================
+Velutina Classifier Training Summary
+============================================================
+
+Training Parameters:
+  Epochs: 20
+  Fine-tune epochs: 10
+  Batch size: 32
+  Learning rate: 0.001
+  Fine-tune LR: 0.0001
+
+Data Paths:
+  Velutina train: ../images/velutina/train/
+  Velutina val: ../images/velutina/val/
+  Other train: ../images/other/train/
+  Other val: ../images/other/val/
+
+Final Metrics:
+  loss: 0.0090
+  compile_metrics: 0.9971
+
+Output Files:
+  float32: version_13/models/velutina_classifier_float32.tflite (1.68 MB)
+  float16: version_13/models/velutina_classifier_float16.tflite (0.87 MB)
+  int8: version_13/models/velutina_classifier_int8.tflite (0.63 MB)
+  int8_float_io: version_13/models/velutina_classifier_int8_float_io.tflite (0.63 MB)
+
+For ESP32 deployment, use: velutina_classifier_int8.tflite
+Output: 0.0 = other insect, 1.0 = velutina

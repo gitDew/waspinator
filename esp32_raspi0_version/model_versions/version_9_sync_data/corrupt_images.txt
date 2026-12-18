@@ -1,0 +1,4 @@
+images/velutina/train/4987923693eeda5bfe09d67a2e1bcd0b8e29e274.png -> corrupt_images/4987923693eeda5bfe09d67a2e1bcd0b8e29e274.png
+images/velutina/train/d65157fadcb430eee90ea9566324be5cbfbf72d8.png -> corrupt_images/d65157fadcb430eee90ea9566324be5cbfbf72d8.png
+images/velutina/train/5c1bbcd97d4684d947860bfd41e463938ce3d969.png -> corrupt_images/5c1bbcd97d4684d947860bfd41e463938ce3d969.png
+images/velutina/train/c7561da7c100140f00ffebeda50ac2120a638865.png -> corrupt_images/c7561da7c100140f00ffebeda50ac2120a638865.png

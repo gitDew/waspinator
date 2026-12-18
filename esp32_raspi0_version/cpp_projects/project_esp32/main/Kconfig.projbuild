@@ -1,0 +1,195 @@
+menu "Hornet Configuration"
+
+    config HORNET_DEBUG_MODE
+        bool "Enable debug mode (save images to SD, verbose logging)"
+        default y
+        help
+            In debug mode, captured images and inference results are saved to SD card.
+            In production mode, only GPIO trigger is activated on detection.
+
+    menu "Camera Configuration"
+        config HORNET_CAPTURE_WIDTH
+            int "Capture width in pixels"
+            default 640
+            range 320 1024
+            help
+                Width of captured images. Should be square for best results.
+
+        config HORNET_CAPTURE_HEIGHT
+            int "Capture height in pixels"
+            default 640
+            range 320 1024
+            help
+                Height of captured images. Should be square for best results.
+
+        config HORNET_CAMERA_PIN_PWDN
+            int "Camera PWDN GPIO"
+            default 32
+            
+        config HORNET_CAMERA_PIN_RESET
+            int "Camera Reset GPIO (-1 for none)"
+            default -1
+            
+        config HORNET_CAMERA_PIN_XCLK
+            int "Camera XCLK GPIO"
+            default 0
+            
+        config HORNET_CAMERA_PIN_SIOD
+            int "Camera SIOD (SDA) GPIO"
+            default 26
+            
+        config HORNET_CAMERA_PIN_SIOC
+            int "Camera SIOC (SCL) GPIO"
+            default 27
+            
+        config HORNET_CAMERA_PIN_D7
+            int "Camera D7 GPIO"
+            default 35
+            
+        config HORNET_CAMERA_PIN_D6
+            int "Camera D6 GPIO"
+            default 34
+            
+        config HORNET_CAMERA_PIN_D5
+            int "Camera D5 GPIO"
+            default 39
+            
+        config HORNET_CAMERA_PIN_D4
+            int "Camera D4 GPIO"
+            default 36
+            
+        config HORNET_CAMERA_PIN_D3
+            int "Camera D3 GPIO"
+            default 21
+            
+        config HORNET_CAMERA_PIN_D2
+            int "Camera D2 GPIO"
+            default 19
+            
+        config HORNET_CAMERA_PIN_D1
+            int "Camera D1 GPIO"
+            default 18
+            
+        config HORNET_CAMERA_PIN_D0
+            int "Camera D0 GPIO"
+            default 5
+            
+        config HORNET_CAMERA_PIN_VSYNC
+            int "Camera VSYNC GPIO"
+            default 25
+            
+        config HORNET_CAMERA_PIN_HREF
+            int "Camera HREF GPIO"
+            default 23
+            
+        config HORNET_CAMERA_PIN_PCLK
+            int "Camera PCLK GPIO"
+            default 22
+    endmenu
+
+    menu "Image Processing Configuration"
+        config HORNET_DIFF_THRESHOLD
+            int "Difference threshold for binary image (0-255)"
+            default 30
+            range 1 255
+            help
+                Pixel difference threshold for motion detection.
+
+        config HORNET_MIN_BLOB_PIXELS
+            int "Minimum blob size in pixels"
+            default 100
+            range 10 10000
+            help
+                Minimum number of pixels for a blob to be considered valid.
+
+        config HORNET_ROI_SIZE
+            int "ROI extraction size (will be resized to 128x128)"
+            default 128
+            range 64 384
+            help
+                Size of the region of interest extracted around blob centroid.
+    endmenu
+
+    menu "SD Card Configuration"
+        choice HORNET_SDCARD_MODE
+            prompt "SD Card interface mode"
+            default HORNET_SDCARD_SDMMC_1BIT
+            help
+                Select how the SD card is connected.
+
+            config HORNET_SDCARD_SDMMC_1BIT
+                bool "1-bit SD/MMC mode"
+                help
+                    Default mode for most ESP32-CAM boards.
+
+            config HORNET_SDCARD_SPI
+                bool "SPI mode"
+                help
+                    More flexible pin assignment.
+        endchoice
+
+        config HORNET_SDCARD_MOUNT_POINT
+            string "SD card mount point"
+            default "/sdcard"
+
+        if HORNET_SDCARD_SDMMC_1BIT
+            config HORNET_SDMMC_CMD_GPIO
+                int "SDMMC CMD GPIO"
+                default 15
+
+            config HORNET_SDMMC_CLK_GPIO
+                int "SDMMC CLK GPIO"
+                default 14
+
+            config HORNET_SDMMC_D0_GPIO
+                int "SDMMC D0 GPIO"
+                default 2
+        endif
+
+        if HORNET_SDCARD_SPI
+            config HORNET_SD_SPI_MOSI
+                int "SD SPI MOSI GPIO"
+                default 15
+
+            config HORNET_SD_SPI_MISO
+                int "SD SPI MISO GPIO"
+                default 2
+
+            config HORNET_SD_SPI_CLK
+                int "SD SPI CLK GPIO"
+                default 14
+
+            config HORNET_SD_SPI_CS
+                int "SD SPI CS GPIO"
+                default 13
+        endif
+    endmenu
+
+    menu "Detection Output Configuration"
+        config HORNET_GPIO_OUTPUT_PIN
+            int "Detection output GPIO pin"
+            default 4
+            help
+                GPIO pin to signal detection results.
+                HIGH = Velutina detected, LOW = other/none
+
+        config HORNET_GPIO_OUTPUT_ACTIVE_MS
+            int "Output pulse duration in milliseconds"
+            default 1000
+            range 100 10000
+            help
+                How long the GPIO stays HIGH after velutina detection.
+    endmenu
+
+    menu "Console Configuration"
+        config HORNET_CONSOLE_UART_NUM
+            int "Console UART number"
+            default 0
+            range 0 2
+
+        config HORNET_CONSOLE_BAUD_RATE
+            int "Console baud rate"
+            default 115200
+    endmenu
+
+endmenu

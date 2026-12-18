@@ -1,0 +1,42 @@
+{
+  "config": {
+    "model": "EfficientNetB5",
+    "input_size": [
+      128,
+      128
+    ],
+    "num_classes": 3,
+    "batch_size": 32,
+    "epochs_trained": 10,
+    "class_names": [
+      "asian_hornet",
+      "other_insect",
+      "no_insect"
+    ],
+    "class_labels": {
+      "0": "Asian hornet detected",
+      "1": "Other insect detected",
+      "2": "No insect detected"
+    },
+    "thresholds": {
+      "asian_hornet": 0.3,
+      "other_insect": 0.3
+    },
+    "train_dir": "train",
+    "verify_dir": "verify"
+  },
+  "training_results": {
+    "final_train_loss": 0.237258642911911,
+    "final_verify_loss": 0.3070743978023529,
+    "final_train_accuracy": 0.9040515422821045,
+    "final_verify_accuracy": 0.8679999709129333
+  },
+  "final_evaluation": {
+    "verify_loss": 0.28930097818374634,
+    "verify_accuracy": 0.8806666731834412
+  },
+  "data_stats": {
+    "train_images": 5899,
+    "verify_images": 1500
+  }
+}

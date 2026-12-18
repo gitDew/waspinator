@@ -1,0 +1,42 @@
+{
+  "config": {
+    "model": "MobileNetV3-Small",
+    "input_size": [
+      128,
+      128
+    ],
+    "num_classes": 3,
+    "batch_size": 32,
+    "epochs_trained": 20,
+    "class_names": [
+      "asian_hornet",
+      "other_insect",
+      "no_insect"
+    ],
+    "class_labels": {
+      "0": "Asian hornet detected",
+      "1": "Other insect detected",
+      "2": "No insect detected"
+    },
+    "thresholds": {
+      "asian_hornet": 0.3,
+      "other_insect": 0.3
+    },
+    "train_dir": "train",
+    "verify_dir": "verify"
+  },
+  "training_results": {
+    "final_train_loss": 1.0268731117248535,
+    "final_verify_loss": 0.7423375248908997,
+    "final_train_accuracy": 0.4749506711959839,
+    "final_verify_accuracy": 0.6463414430618286
+  },
+  "final_evaluation": {
+    "verify_loss": 0.6668809056282043,
+    "verify_accuracy": 0.67653888463974
+  },
+  "data_stats": {
+    "train_images": 15709,
+    "verify_images": 5166
+  }
+}

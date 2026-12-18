@@ -1,0 +1,9 @@
+# Asian Hornet Classifier - Requirements
+# Install with: pip install -r requirements.txt
+# Compatible with TensorFlow 2.19
+
+tensorflow==2.19.*
+numpy>=1.23.0
+scikit-learn>=1.0.0
+matplotlib>=3.5.0
+Pillow>=9.0.0

@@ -1,0 +1,8 @@
+MobileNetV2
+-----------
+./hornet_mnetv2 -m ../../model/mnetv2_best_int8_v16_128x128x3.tflite -s path:/home/didi/projekte/TEST_DATEN/mobilenetv2/vespula -c ../../correction/cam.bcal -r ../../reference/reference.png --save ../../savedir
+
+YOLO
+----
+./hornet_yolo -m ../../model/yolo_best_int8_vxx_640x640x3.tflite -s path:/home/didi/projekte/TEST_DATEN/yolo/velutina --save ../../savedir
+

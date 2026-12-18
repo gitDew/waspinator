@@ -1,0 +1,50 @@
+{
+  "config": {
+    "model": "EfficientNetB5",
+    "input_size": [
+      128,
+      128
+    ],
+    "num_classes": 3,
+    "batch_size": 32,
+    "epochs_trained": 57,
+    "class_names": [
+      "asian_hornet",
+      "other_insect",
+      "no_insect"
+    ],
+    "class_labels": {
+      "0": "Asian hornet detected",
+      "1": "Other insect detected",
+      "2": "No insect detected"
+    },
+    "thresholds": {
+      "asian_hornet": 0.3,
+      "other_insect": 0.3
+    },
+    "train_dir": "train",
+    "verify_dir": "verify"
+  },
+  "training_results": {
+    "final_train_loss": 0.12069615721702576,
+    "final_verify_loss": 0.2925707995891571,
+    "final_train_accuracy": 0.9377310276031494,
+    "final_verify_accuracy": 0.9124423861503601
+  },
+  "final_evaluation": {
+    "verify_loss": 0.26394158601760864,
+    "verify_accuracy": 0.921658992767334
+  },
+  "overfitting_analysis": {
+    "is_overfit": true,
+    "severity": "Severe",
+    "final_loss_ratio": 2.4240274594714557,
+    "final_acc_gap": 0.025288641452789307,
+    "best_epoch": "41",
+    "recommendation": "Consider: 1) More aggressive data augmentation, 2) Stronger regularization (dropout, L2), 3) Earlier stopping, 4) More training data"
+  },
+  "data_stats": {
+    "train_images": 3517,
+    "verify_images": 868
+  }
+}

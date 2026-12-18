@@ -1,0 +1,15 @@
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_FIND_ROOT_PATH /opt/sdk/sysroots/cortexa53-poky-linux)
+set(CMAKE_SYSROOT /opt/sdk/sysroots/cortexa53-poky-linux)
+set(CMAKE_C_COMPILER /opt/sdk/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-gcc)
+set(CMAKE_CXX_COMPILER /opt/sdk/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-g++)
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+
+SET(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -Wall -O2 -fvisibility=hidden -std=c++17 -fPIC -march=armv8-a+simd -ftree-vectorize" CACHE STRING "" FORCE)
+SET(CMAKE_CXX_FLAGS_DEBUG   "${CMAKE_CXX_FLAGS_DEBUG} -O0 -ggdb" CACHE STRING "" FORCE)
+SET(CMAKE_C_FLAGS_RELEASE   "${CMAKE_C_FLAGS_RELEASE} -Wall -O2 -fvisibility=hidden -std=c++17 -fPIC -march=armv8-a+simd -ftree-vectorize" CACHE STRING "" FORCE)
+SET(CMAKE_C_FLAGS_DEBUG     "${CMAKE_C_FLAGS_DEBUG} -O0 -ggdb" CACHE STRING "" FORCE)
+

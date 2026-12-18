@@ -1,0 +1,5 @@
+dependencies:
+  espressif/esp_image_effects:
+    version: "*"
+    git: https://github.com/espressif/esp-adf-libs.git
+    path: esp_image_effects

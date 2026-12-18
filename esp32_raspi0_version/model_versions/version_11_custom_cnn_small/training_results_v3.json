@@ -1,0 +1,50 @@
+{
+  "version": "V3",
+  "config": {
+    "model": "Lightweight CNN",
+    "input_size": [
+      128,
+      128
+    ],
+    "focal_gamma": 2.0,
+    "dropout": 0.5,
+    "l2_reg": 0.0001,
+    "label_smoothing": 0.1,
+    "batch_size": 64
+  },
+  "model_size": {
+    "parameters": 554402,
+    "float32_kb": 2165.6328125,
+    "int8_kb_estimated": 595.5490234375001
+  },
+  "training_results": {
+    "epochs_trained": 5,
+    "final_train_loss": 0.00941187608987093,
+    "final_val_loss": 0.35018616914749146,
+    "final_train_accuracy": 0.9866198301315308,
+    "final_val_accuracy": 0.5,
+    "generalization_gap": 0.48661983013153076
+  },
+  "final_evaluation": {
+    "val_loss": 0.6579638123512268,
+    "val_accuracy": 0.5
+  },
+  "confusion_matrix": [
+    [
+      0,
+      21920
+    ],
+    [
+      0,
+      21920
+    ]
+  ],
+  "data_stats": {
+    "train_images": 153436,
+    "val_images": 43840
+  },
+  "overfitting_assessment": {
+    "gap": 0.48661983013153076,
+    "status": "warning"
+  }
+}

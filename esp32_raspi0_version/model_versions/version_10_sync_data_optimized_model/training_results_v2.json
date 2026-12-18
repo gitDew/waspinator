@@ -1,0 +1,39 @@
+{
+  "version": "V2",
+  "config": {
+    "model": "MobileNetV3-Small",
+    "input_size": [
+      128,
+      128
+    ],
+    "focal_gamma": 2.0,
+    "dropout": 0.5,
+    "l2_reg": 0.001,
+    "layers_unfrozen": 20,
+    "mixup": true
+  },
+  "training_results": {
+    "final_train_loss": 0.011298805475234985,
+    "final_val_loss": 0.40872588753700256,
+    "final_train_accuracy": 0.9718514680862427,
+    "final_val_accuracy": 0.5
+  },
+  "final_evaluation": {
+    "val_loss": 0.5198554992675781,
+    "val_accuracy": 0.5
+  },
+  "confusion_matrix": [
+    [
+      0,
+      21920
+    ],
+    [
+      0,
+      21920
+    ]
+  ],
+  "data_stats": {
+    "train_images": 153436,
+    "val_images": 43840
+  }
+}

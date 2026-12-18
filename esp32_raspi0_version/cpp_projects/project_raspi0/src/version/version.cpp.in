@@ -1,0 +1,7 @@
+#include "version.hpp"
+
+namespace version
+{
+    std::string strVersion( "VERSION" );
+
+} //namespace globals

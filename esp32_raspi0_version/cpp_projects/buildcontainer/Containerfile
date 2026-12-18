@@ -1,0 +1,24 @@
+#dh build with: podman build . --tag buildhelper-debian-13
+FROM debian:13
+
+USER root
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ENV VERBOSE=1
+ENV BUILDCONTAINER=raspberrypi0-2w-64
+
+RUN apt-get update && apt-get -y upgrade && apt-get install -y automake cmake coreutils git gnupg libtool make pkg-config python3 unzip wget build-essential inetutils-ping net-tools gdb && \
+    useradd -p b -m user && yes user | passwd user && \
+    \
+    git config --global user.email "user@buildcontainer.local" && \
+    git config --global user.name "user" && \
+    \
+    mkdir -p /workspace && \
+    chmod 777 -R /workspace
+    
+WORKDIR /root    
+COPY poky-glibc-x86_64-core-image-full-cmdline-cortexa53-raspberrypi0-2w-64-toolchain-5.0.15.sh .
+RUN chmod +x poky-glibc-x86_64-core-image-full-cmdline-cortexa53-raspberrypi0-2w-64-toolchain-5.0.15.sh
+RUN ./poky-glibc-x86_64-core-image-full-cmdline-cortexa53-raspberrypi0-2w-64-toolchain-5.0.15.sh -y -d /opt/sdk
+RUN rm -rf poky-glibc-x86_64-core-image-full-cmdline-cortexa53-raspberrypi0-2w-64-toolchain-5.0.15.sh
+
+WORKDIR /
